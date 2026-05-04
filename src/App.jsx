@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 const API_URL = "https://academic-predictor-backend.onrender.com/api";
 
@@ -258,11 +259,8 @@ export default function App() {
 
       {/* ── Header ── */}
       <header
-        style={{
-          padding: "32px 0 24px",
-          borderBottom: `1px solid ${colors.border}`,
-          textAlign: "center",
-        }}
+        className="app-header"
+        style={{ borderBottom: `1px solid ${colors.border}` }}
       >
         <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
           <div style={{ width: 10, height: 10, background: colors.accent, borderRadius: "50%" }} />
@@ -270,7 +268,7 @@ export default function App() {
             Explainable Boosting Machine
           </span>
         </div>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 32, fontWeight: 800, margin: "8px 0 0", letterSpacing: -0.5, color: colors.white }}>
+        <h1 className="app-title" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, margin: "8px 0 0", letterSpacing: -0.5, color: colors.white }}>
           Academic Outcome Predictor
         </h1>
         <p style={{ color: colors.textMuted, fontSize: 14, marginTop: 6, fontFamily: "'DM Sans', sans-serif" }}>
@@ -279,7 +277,7 @@ export default function App() {
       </header>
 
       {/* ── Main content ── */}
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px", display: "grid", gridTemplateColumns: result ? "380px 1fr" : "1fr", gap: 24 }}>
+      <div className={`main-grid${result ? " has-result" : ""}`}>
 
         {/* ── Input Form ── */}
         <div style={{ background: colors.card, borderRadius: 12, border: `1px solid ${colors.border}`, overflow: "hidden" }}>
@@ -289,13 +287,13 @@ export default function App() {
             </h2>
           </div>
 
-          <div style={{ padding: "16px 20px", maxHeight: result ? "calc(100vh - 250px)" : "none", overflowY: result ? "auto" : "visible" }}>
+          <div className={`form-scroll${result ? " constrained" : ""}`}>
             {Object.entries(groups).map(([groupKey, fields]) => (
               <div key={groupKey} style={{ marginBottom: 20 }}>
                 <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: colors.accent, marginBottom: 10, fontFamily: "'DM Sans', sans-serif" }}>
                   {groupLabels[groupKey]}
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div className="fields-grid">
                   {fields.map((field) => (
                     <div key={field.key} style={{ gridColumn: field.type === "number" && field.key === "ExamScore" ? "1 / -1" : "auto" }}>
                       <label style={{ display: "block", fontSize: 12, color: colors.textMuted, marginBottom: 4, fontFamily: "'DM Sans', sans-serif" }}>
@@ -402,14 +400,11 @@ export default function App() {
             
             {/* Prediction header */}
             <div
+              className="result-header"
               style={{
                 background: colors.card,
                 borderRadius: 12,
                 border: `1px solid ${colors.border}`,
-                padding: 24,
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr 1fr",
-                gap: 20,
               }}
             >
               {/* Predicted outcome */}
@@ -467,7 +462,7 @@ export default function App() {
             </div>
 
             {/* Tab navigation */}
-            <div style={{ display: "flex", gap: 0, background: colors.card, borderRadius: 12, border: `1px solid ${colors.border}`, overflow: "hidden" }}>
+            <div className="tab-nav" style={{ background: colors.card, borderRadius: 12, border: `1px solid ${colors.border}`, overflow: "hidden" }}>
               {[
                 { id: "prediction", label: "Probabilities" },
                 { id: "explanation", label: "Explanation" },
